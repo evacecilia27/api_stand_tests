@@ -15,7 +15,9 @@ def positive_assert(kit_body):
     token_autenticacion = sender_stand_request.get_new_user_token()
     respuesta = sender_stand_request.post_new_client_kit(kit_body, token_autenticacion)
 
+    # Valida el código de estado esperado
     assert respuesta.status_code == 201
+    # Valida el contenido de la respuesta (el nombre coincide)
     assert respuesta.json()["name"] == kit_body["name"]
 
 
@@ -24,7 +26,11 @@ def negative_assert_code_400(kit_body):
     token_autenticacion = sender_stand_request.get_new_user_token()
     respuesta = sender_stand_request.post_new_client_kit(kit_body, token_autenticacion)
 
+    # Valida el código de estado esperado para errores
     assert respuesta.status_code == 400
+    # Valida que la respuesta contenga el mensaje de error estructurado de la API
+    assert respuesta.json()["code"] == 400
+    assert respuesta.json()["message"] == "No se han aprobado todos los parámetros requeridos"
 
 
 # --- SUITE DE PRUEBAS (LISTA DE COMPROBACIÓN) ---
@@ -80,4 +86,4 @@ def test_create_kit_no_name_in_body_get_error_response():
 # 9. Se ha pasado un tipo de parámetro diferente (número)
 def test_create_kit_number_type_in_name_get_error_response():
     cuerpo_kit = get_kit_body(123)
-    negative_assert_code_400(cuerpo_kit)
+    negative_assert_code_400(cuerpo_kit))

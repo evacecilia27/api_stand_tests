@@ -1,6 +1,7 @@
-URL_SERVICE = "https://cnt-05997865-ff16-492e-ac2e-f545ccb21692.containerhub.tripleten-services.com"
+# URL base del servidor (reemplazar con la URL activa antes de enviar)
+URL_SERVICE = "https://cnt-b82d01ce-b715-44c7-a8c4-b13539c04a58.containerhub.tripleten-services.com"
 DOC_PATH = "/docs/"
-LOG_MAIN_PATH = "/api/logs/main/"
-USERS_TABLE_PATH = "/api/db/resources/user_model.csv"
+
+# Endpoints de la API
 CREATE_USER_PATH = "/api/v1/users/"
-PRODUCTS_KITS_PATH = "/api/v1/products/kits/"
+CREATE_KIT_PATH = "/api/v1/kits/"

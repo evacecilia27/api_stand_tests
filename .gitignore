@@ -1,5 +1,11 @@
-.pytest/
-venv/
-.idea/
-.pytest_cache/
+# Cache de Python
 __pycache__/
+*.py[cod]
+*$py.class
+
+# Configuración de entornos virtuales
+venv/
+ENV/
+
+# Carpetas de caché de herramientas de prueba
+.pytest_cache/
